@@ -24,7 +24,7 @@ export function BookCard({ book, onEdit, onDelete }: BookCardProps) {
             <div>
                 <div className="flex justify-between items-start mb-4">
                     <StatusBadge status={book.status} />
-                    <div className="flex gap-2 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-300">
+                    <div className="flex gap-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 translate-x-0 sm:translate-x-2 sm:group-hover:translate-x-0 transition-all duration-300">
                         <button
                             onClick={() => onEdit(book)}
                             className="p-2 text-text-muted hover:text-accent bg-bg/50 hover:bg-accent/10 rounded-xl transition-all cursor-pointer"

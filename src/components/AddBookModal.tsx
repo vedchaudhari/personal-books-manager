@@ -36,11 +36,17 @@ export function AddBookModal({ isOpen, onClose, book }: AddBookModalProps) {
 
         setIsSubmitting(true);
         try {
+            // Auto-add pending tag if exists
+            let finalTags = [...tags];
+            if (tagInput.trim() && !finalTags.includes(tagInput.trim())) {
+                finalTags.push(tagInput.trim());
+            }
+
             const bookData = {
                 title: title.trim(),
                 author: author.trim(),
                 status,
-                tags
+                tags: finalTags
             };
 
             if (book?._id) {
@@ -80,9 +86,9 @@ export function AddBookModal({ isOpen, onClose, book }: AddBookModalProps) {
                         initial={{ scale: 0.9, opacity: 0, y: 20 }}
                         animate={{ scale: 1, opacity: 1, y: 0 }}
                         exit={{ scale: 0.9, opacity: 0, y: 20 }}
-                        className="relative w-full max-w-lg bg-bg rounded-3xl sm:rounded-4xl shadow-2xl overflow-hidden border border-border"
+                        className="relative w-full max-w-lg bg-bg rounded-3xl sm:rounded-4xl shadow-2xl border border-border flex flex-col max-h-[90vh] overflow-hidden"
                     >
-                        <div className="p-6 sm:p-10">
+                        <div className="p-6 sm:p-10 overflow-y-auto custom-scrollbar">
                             <div className="flex justify-between items-start mb-10">
                                 <div>
                                     <h2 className="text-2xl sm:text-3xl font-serif font-black text-text-primary mb-1">
@@ -140,22 +146,27 @@ export function AddBookModal({ isOpen, onClose, book }: AddBookModalProps) {
 
                                 <div className="space-y-1.5">
                                     <label className="text-[10px] font-bold uppercase tracking-widest text-text-muted ml-1">Tags (Genre, Mood, Year)</label>
-                                    <div className="flex gap-2 mb-3">
+                                    <div className="flex gap-2">
                                         <input
                                             value={tagInput}
                                             onChange={(e) => setTagInput(e.target.value)}
                                             onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addTag())}
-                                            className="flex-1 p-3 rounded-xl border-2 border-border bg-surface focus:border-accent focus:ring-0 transition-all text-sm font-medium outline-none"
-                                            placeholder="Add a tag..."
+                                            className="flex-1 p-3 rounded-xl border-2 border-border bg-surface focus:border-accent focus:ring-0 transition-all text-sm font-medium outline-none placeholder:text-text-muted/40"
+                                            placeholder="e.g. Fiction, 2024, Classic..."
+                                            enterKeyHint="done"
                                         />
                                         <button
                                             type="button"
                                             onClick={addTag}
-                                            className="p-3 bg-accent/10 text-accent rounded-xl hover:bg-accent hover:text-white transition-all cursor-pointer font-bold"
+                                            className="px-5 py-3 bg-accent text-white rounded-xl hover:bg-accent-hover transition-all cursor-pointer font-bold text-xs flex items-center gap-2 shadow-sm active:scale-95 transition-transform"
                                         >
-                                            <PlusIcon className="w-5 h-5" />
+                                            <PlusIcon className="w-4 h-4" />
+                                            Add
                                         </button>
                                     </div>
+                                    <p className="text-[10px] text-text-muted/70 italic ml-1 mb-3">
+                                        Tip: Tap <span className="font-bold">Add</span> or use <span className="font-bold">Done/Enter</span> on your keyboard.
+                                    </p>
                                     <div className="flex flex-wrap gap-2">
                                         {tags.map((tag) => (
                                             <span key={tag} className="inline-flex items-center gap-1.5 px-3 py-1 bg-surface border-2 border-border rounded-lg text-xs font-bold text-text-primary group/tag">

@@ -74,6 +74,19 @@
     display: none;
     /* Chrome, Safari and Opera */
   }
+
+  /* Custom Scrollbar Utility */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full hover:bg-text-muted/50 transition-colors;
+  }
 }
 
 /* Animations */

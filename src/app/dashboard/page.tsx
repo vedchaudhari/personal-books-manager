@@ -15,6 +15,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
 import { AddBookModal } from '@/components/AddBookModal';
 import { PlusIcon } from '@/components/Icons';
+import { Footer } from '@/components/Footer';
 
 import type { IBook } from '@/types';
 
@@ -199,6 +200,7 @@ export default function Dashboard() {
                 book={editingBook}
                 onClose={handleCloseModal}
             />
+            <Footer />
         </div>
     );
 }
