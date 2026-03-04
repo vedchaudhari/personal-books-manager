@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-serif: var(--font-serif), Georgia, serif;
+
+  --color-bg: #FCF9F2;
+  --color-surface: #FFFFFF;
+  --color-border: #E8E2D6;
+
+  --color-text-primary: #1A1816;
+  --color-text-muted: #6B655D;
+
+  --color-accent: #8C4B2F;
+  --color-accent-hover: #703C26;
+  --color-accent-soft: rgba(140, 75, 47, 0.08);
+
+  --shadow-sm: 0 2px 8px rgba(26, 24, 22, 0.04);
+  --shadow-md: 0 4px 16px rgba(26, 24, 22, 0.08);
+  --shadow-lg: 0 12px 32px rgba(26, 24, 22, 0.12);
+}
+
+/* Base Styles */
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply bg-bg text-text-primary selection:bg-accent/20;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif font-bold tracking-tight text-text-primary;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border-b border-white/40 shadow-sm;
+  }
+
+  .book-card-hover {
+    @apply hover:shadow-lg hover:-translate-y-1 transition-all duration-500 ease-out;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border/80 rounded-full hover:bg-text-muted/30 transition-colors;
+  }
+
+  /* Utility to hide scrollbar but keep functionality */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari and Opera */
+  }
+}
+
+/* Animations */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
